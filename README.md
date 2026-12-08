@@ -21,7 +21,7 @@ A practical standard discovered through real-world use with GitHub Copilot acros
 |----------|---------|
 | [NOTEBOOK_CONVENTIONS.md](NOTEBOOK_CONVENTIONS.md) | Jupyter notebook workflow conventions (cell output reading, execution, editing) |
 | [TOOL_ROUTING_RULES.md](TOOL_ROUTING_RULES.md) | File editing safety — prevents corruption through systematic tool selection |
-| [TERMINAL_CONVENTIONS.md](TERMINAL_CONVENTIONS.md) | Windows PowerShell terminal quirks for `git` / `gh` (red `NativeCommandError` ≠ failure, commit messages via file, buffered output, parallel tool batches); repos point to it instead of copying it |
+| [TERMINAL_CONVENTIONS.md](TERMINAL_CONVENTIONS.md) | Windows PowerShell terminal quirks for `git` / `gh` (red `NativeCommandError` ≠ failure, commit messages via file, buffered output, parallel tool batches, backticks and non-ASCII text in strings and pipes, line endings, silent no-ops); repos point to it instead of copying it |
 
 ## Read the Standard
 
