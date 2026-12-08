@@ -1,8 +1,8 @@
 # Notebook Collaboration Conventions
 
 **Status**: Draft  
-**Version**: 0.2.8
-**Date**: May 25, 2026
+**Version**: 0.2.9
+**Date**: December 8, 2026
 **Context**: Companion to [AI Context Standard](AI_CONTEXT_STANDARD.md) for Jupyter notebook workflows in VS Code Agent mode
 
 ---
@@ -220,6 +220,30 @@ K_{\rm SEC}(R_p) = \left(1 - \frac{R_g}{R_p}\right)^2 \qquad (R_p > R_g)
 The exact offending command is not always shown. If math renders on GitHub but fails in
 Jupyter, check first for `\!`, trailing spaces in `\text{}`, and any commands from
 [KaTeX's unsupported list](https://katex.org/docs/support_table).
+
+### 10. Criteria and Data-Set Roles: Pre-registered or Post Hoc, Development or Held-out
+
+**Problem**: An AI-driven experiment tunes rules on data and then reports how well they work. Whether a criterion was fixed **before** the run or added **after** seeing the result, and whether a data set was **used for tuning**, decides how far the result can be trusted — and it tends to survive only in narrative sentences, in different paragraphs of the README, the status entries and the issues. A reader of one table cannot tell a pre-registered success from a rescue.
+
+**Rules**:
+
+1. **Criteria table.** Before the run, the experiment README gets a table with one row per criterion, committed (or at least saved) *before* the run:
+
+   | criterion | registered | post hoc? | outcome |
+   |---|---|---|---|
+   | `P1`: AUC ≥ 0.9 for every pair of families | commit `169a314` (before the run) | no | holds |
+   | `P2`: ordering of the real data set at every setting | commit `169a314` | no | **fails** (0 / 9) |
+   | `P2'`: the real data set below the species minimum | not registered | **yes** | holds (reported as exploratory) |
+
+   *registered* is a commit hash or a timestamp that precedes the run. Expectations and the **fail condition of the idea** are written in the same place, before the run.
+2. **A criterion is never changed after the run.** If it is not met, the outcome is "fails". A relaxed or additional criterion is added as a **new row marked `post hoc`**; it may be reported, as exploratory, but it does not replace the outcome of the registered one. A reading aid or threshold derived from earlier results (for example from the medians of a previous stage) is marked as such.
+3. **Data-set role.** Every data set that appears in a result table has a role, stated once in the README: **development** (used for tuning, choosing a rule or a threshold), **validation** (looked at after the rule was fixed) or **held-out** (not looked at before). A data set that was used for tuning is a development set whatever it is called later; results on it are not evidence of generalisation.
+4. **The AI's rule.** When a criterion is added or changed after seeing a result, mark it `post hoc` **in the same step**, and make every status entry, issue comment and paper sentence that quotes the result carry the label (and the role of the data set). Do not let a post hoc success stand in for a failed registered criterion in a summary: state the registered outcome first.
+5. Optional: a one-line `PREREGISTERED.md` in the experiment folder, committed before the first run, naming the criteria file and the data-set roles.
+
+**Why a table and not prose**: three facts (registered / post hoc / development set) had to be repeated in every paragraph, issue and status entry of one experiment; a table is written once and referred to.
+
+**Example**: molass-researcher `experiments/67_second_direction/README.md`, stages D and E: the conditions P1, P2 (stage D) and B1, B2, R1, R2 (stage E) were committed before each run. P2 failed for the new statistic although the statistic was stable over its settings; an exploratory P2' (a weaker ordering) held and was reported as `not pre-registered` without changing the verdict; the reading aid "−0.12" was chosen after stage D from its medians and is flagged as such, and the real-data conditions R1 and R2 then failed against it. Earlier: `experiments/70_guinier_extensibility/README.md` (Round 7): the criterion `straightened` was registered, not met by one real component, and the relaxed `improved` was added **after** seeing it; the data set used for the tuning is a development set.
 
 ---
 
